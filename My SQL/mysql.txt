@@ -1,0 +1,50 @@
+select fname, lname, bg from patient order by 
+bg desc;
+select fname, lname, pid from patient order 
+by lname, fname desc;
+select fname,age from patient order by 
+concat('Hello'+fname+lname) desc;
+select*from patient order by age desc;
+select fname,lname,age from employee limit 3;
+select concat(fname,lname) as 'fullname',age from employee order by salary desc limit 3;
+select distinct fname,age from employee order by age desc limit 6;
+select * from employee limit 5,2 ;
+select * from employee where salary>20000;
+select * from employee where salary between 15000 and 25000;
+select * from employee where salary not between 15000 and 25000;
+select * from employee where salary in(15000,21800,36000);
+select * from employee where salary not in(15000,21800,36000);
+select * from employee where salary is null;
+select * from employee where salary is not null;
+select * from patient where age>45 ;
+select * from patient where age between 40 and 50 ;
+select * from patient where age>=40 and age<=50 ;
+select * from patient where age>40 and bg!='o+ve';
+select * from patient where bg is not null ;
+ select * from patient where age=42 or age=36 or age=60;
+select * from patient where age in (42,36,60) ;
+select * from patient where age!=42 or age!=36 or age!=60 ;
+select * from patient where age not in (42,36,60);
+select * from patient where age>40 order by bg desc limit 3;
+ select * from employee where fname like 'a%';
+select * from employee where fname like '%a';
+select age from patient group by age;
+select * from employee where fname like '_a%';
+select * from employee where fname like '%a%';
+select * from employee where lname like '%a_';
+select * from employee where fname like '%a%' order by salary desc; 
+select * from employee where fname like 'i%';
+select * from employee where fname like '_i%';
+select * from employee where fname not like '%a'
+select age from patient group by age;
+select bg, count(*) as 'count' from patient group by bg
+select dept from employee group by dept
+select max(age) as 'max age','max age',bg from patient group by bg
+select lname,MIN(age) from patient group by bg,lname
+select MAX(age) as 'MAx age' from patient group by bg having Max(age)>40
+select p1.* from patient p1 where 3=( select count(distinct(p2.pid)) from patient p2 where p2.age>p1.age)
+select e1.salary from employee e1 where 1= (select count(*) from employee e2 where e2.salary>e1.salary)
+
+
+
+ 
